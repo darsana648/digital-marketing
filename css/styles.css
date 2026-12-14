@@ -1,13 +1,13 @@
 /* =========================================================
    SMEC Digital Academy — monochrome edition
    Black & white, editorial, minimal. One stylesheet for every page.
-   Fonts are local (public/assets/fonts): Manrope (text, headings)
+   Fonts are local (assets/fonts): Manrope (text, headings)
    and Instrument Serif italic (accents).
    The previous colour design is kept in ../digital_marketing_backup_2026-12-11_colour
    ========================================================= */
 
-@font-face { font-family: "Manrope"; src: url("../public/assets/fonts/manrope-var.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: "Instrument Serif"; src: url("../public/assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("../assets/fonts/manrope-var.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-italic.woff2") format("woff2"); font-style: italic; font-weight: 400; font-display: swap; }
 
 :root {
   --ink: #0b0b0b;
