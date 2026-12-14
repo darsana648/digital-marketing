@@ -4,12 +4,10 @@ import type { ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { IntroLoader } from "@/components/layout/IntroLoader";
 import { Toast } from "@/components/layout/Toast";
 import { CustomCursor } from "@/components/motion/CustomCursor";
 import { PageMotion } from "@/components/motion/PageMotion";
 import { PlacementsPopup } from "@/components/placements/PlacementsPopup";
-import { introScript } from "@/lib/intro";
 import { site, siteUrl, whatsappUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -26,13 +24,8 @@ export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    // suppressHydrationWarning: the intro script may add a class before React starts
-    <html lang="en" className={`${manrope.variable} ${instrument.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
-      </head>
+    <html lang="en" className={`${manrope.variable} ${instrument.variable}`} data-scroll-behavior="smooth">
       <body>
-        <IntroLoader />
         <Header />
         {children}
         <Footer />

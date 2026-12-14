@@ -25,10 +25,9 @@ export function PlacementsPopup() {
 
   useEffect(() => {
     if (pathname === "/placements" || !placements.length || seen()) return;
-    const intro = document.documentElement.classList.contains("intro") ? 2100 : 0; // wait for the intro to finish first
     const timer = setTimeout(() => {
       if (!document.querySelector("dialog[open]")) setOpen(true);
-    }, intro + 2000);
+    }, 2000);
     return () => clearTimeout(timer);
   }, [pathname]);
 

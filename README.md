@@ -38,7 +38,7 @@ While an endpoint in `lib/site.ts` is empty, a form opens WhatsApp with the enqu
 
 ## How it is organised
 - `app/` pages, layout, 404 page, sitemap and robots.txt
-- `components/layout` header with the mobile menu, footer, intro, notices
+- `components/layout` header with the mobile menu, footer, notices
 - `components/sections` blocks shared between pages
 - `components/motion` scroll, pointer and counting effects; all of them respect "reduced motion"
 - `components/forms`, `components/blog`, `components/placements`

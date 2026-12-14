@@ -610,14 +610,6 @@ html:has(.pmodal[open]) { overflow: hidden; }
 /* =========================================================
    Agency-style motion layer
    ========================================================= */
-/* Preloader (first visit in a session) */
-.loader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; justify-content: space-between; padding: var(--gutter); background: var(--ink); color: #fff; transition: transform 1s var(--ease) 0.1s; }
-.loader.is-done { transform: translateY(-100%); }
-.loader__logo { align-self: flex-start; padding: 0.6rem 0.9rem; border-radius: 10px; background: #fff; }
-.loader__logo img { height: 30px; width: auto; }
-.loader__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
-.loader__row p { max-width: 22ch; font-size: clamp(1.2rem, 2.4vw, 2rem); letter-spacing: -0.03em; line-height: 1.15; }
-.loader__num { font-size: clamp(5rem, 18vw, 15rem); font-weight: 500; line-height: 0.8; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
 
 /* Custom cursor */
 .has-cursor, .has-cursor a, .has-cursor button, .has-cursor summary, .has-cursor label { cursor: none; }
@@ -681,7 +673,6 @@ html:has(.pmodal[open]) { overflow: hidden; }
   .grow { clip-path: none; } .grow img { scale: 1; }
   .pill-img { transform: none; animation: none; }
   .spin-badge svg { animation: none; }
-  .loader { display: none; }
 }
 main { overflow-x: clip; }  /* keeps the tilted band and drifting photos inside the page width */
 
@@ -787,8 +778,6 @@ a.contact-item:hover b { color: var(--blue); }
 .contact-item small { color: var(--blue); }
 
 /* motion pieces */
-.loader { background: radial-gradient(60% 70% at 100% 100%, rgba(31, 79, 255, 0.55), transparent 60%), var(--ink); }
-.loader__num { color: var(--blue-2); }
 .spin-badge b { background: var(--blue); }
 .cursor-ring.has-label { background: var(--blue); border-color: var(--blue); }
 .statement .rw.on { color: var(--ink); }
@@ -1063,11 +1052,6 @@ a.contact-item:hover b { color: var(--blue); }
 .cursor-ring { border-color: var(--blue); mix-blend-mode: normal; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
 .cursor-ring.is-link { width: 54px; height: 54px; margin: -27px 0 0 -27px; background: rgba(31, 79, 255, 0.14); }
 
-/* Intro: first page of a visit only, in white */
-.loader { display: none; background: #fff; color: var(--ink); }
-.intro .loader { display: flex; }
-.loader__logo { padding: 0; background: none; }
-.loader__num { color: var(--blue); }
 
 /* Page changes: soft cross-fade, header stays in place */
 .nav { view-transition-name: site-nav; }
