@@ -9,6 +9,8 @@
   <link rel="icon" type="image/png" href="assets/images/brand/favicon.png" />
   <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png" />
   <link rel="preload" href="public/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin />
+  <script>try{if(!sessionStorage.getItem("smec-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")}catch(e){}</script>
+  <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -80,17 +82,15 @@
                 <div class="field field--select">
                   <select id="contact-c-mode" name="mode" required>
                     <option value="" disabled selected hidden></option>
-                    <option>Classroom (offline)</option><option>Live online</option><option>Not sure yet</option>
+                    <option>Offline</option><option>Hybrid</option><option>Not sure yet</option>
                   </select><label for="contact-c-mode">Preferred mode</label>
                 </div>
               </div>
               <fieldset class="chips">
                 <legend>Interested in</legend>
-                <label><input type="radio" name="course" value="Advanced Digital Marketing with AI" checked /><span>Full course</span></label>
-                <label><input type="radio" name="course" value="SEO" /><span>SEO</span></label>
-                <label><input type="radio" name="course" value="Performance Ads" /><span>Google &amp; Meta Ads</span></label>
-                <label><input type="radio" name="course" value="Social Media" /><span>Social media</span></label>
-                <label><input type="radio" name="course" value="AI for marketers" /><span>AI for marketers</span></label>
+                <label><input type="radio" name="course" value="Fullstack Digital Marketing with Agentic AI" checked /><span>Fullstack with Agentic AI (7 months)</span></label>
+                <label><input type="radio" name="course" value="Performance Marketing Mastery" /><span>Performance Marketing (2 months)</span></label>
+                <label><input type="radio" name="course" value="Not sure yet" /><span>Not sure yet</span></label>
               </fieldset>
               <div class="field"><textarea id="contact-c-message" name="message" placeholder=" " rows="2"></textarea><label for="contact-c-message">Questions (optional)</label></div>
               <label class="check"><input type="checkbox" name="consent" required /> <span>I agree to be contacted about this enquiry.</span></label>
@@ -156,7 +156,7 @@
         </div>
       </div>
       <nav class="footer__col" aria-labelledby="fA"><h4 id="fA">Academy</h4><a href="about.html">About</a><a href="course.html">Course</a><a href="placements.html">Placements</a><a href="blog.html">Blog</a></nav>
-      <nav class="footer__col" aria-labelledby="fB"><h4 id="fB">Business</h4><a href="services.html">Services</a><a href="services.html#hire">Hire our students</a><a href="services.html#enquire">Work enquiry</a></nav>
+      <nav class="footer__col" aria-labelledby="fB"><h4 id="fB">Business</h4><a href="services.html">Services</a><a href="services.html#enquire">Work enquiry</a></nav>
       <div class="footer__col"><h4>Contact</h4><a href="tel:+910000000000">+91 00000 00000</a><a href="mailto:hello@example.com">hello@example.com</a><span>Your address, City</span></div>
     </div>
     <div class="container footer__bottom">

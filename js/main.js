@@ -254,13 +254,13 @@
   const moreBtn = $("#loadMorePlacements");
   let shown = 0;
   function posterHTML(p) {
-    const label = `${esc(p.name)}, placed as ${esc(p.role)} at ${esc(p.company)}`;
+    const label = `${esc(p.name)}, placed as ${esc(p.role)}`;
     if (p.image) return `<div class="pcard pcard--img"><img src="${esc(p.image)}" alt="${label}" loading="lazy" /></div>`;
     // black & white card: full-bleed portrait, tag + brand on top, details at the bottom
     return `<div class="pcard" role="img" aria-label="${label}">
       ${p.photo ? `<img class="pcard__photo" src="${esc(p.photo)}" alt="" loading="lazy" decoding="async" />` : ""}
       <div class="pcard__top"><span class="pcard__tag">${esc(p.headline || "Placed")}</span><span class="pcard__brand">SMEC</span></div>
-      <div class="pcard__info"><b>${esc(p.name)}</b><span>${esc(p.role)}</span><span>${esc(p.company)}</span>${p.salary ? `<em>₹${esc(p.salary)}</em>` : ""}</div>
+      <div class="pcard__info"><b>${esc(p.name)}</b><span>${esc(p.role)}</span>${p.salary ? `<em>₹${esc(p.salary)}</em>` : ""}</div>
     </div>`;
   }
   function renderPosters(count, animate) {
@@ -529,19 +529,37 @@
     });
   }
 
-  /* ---------- Mobile nav ---------- */
+  /* ---------- Mobile menu: floating panel ----------
+     A <dialog> built from the header links. It keeps focus inside, and closes
+     with the X, Esc, a tap outside, a link, or when the screen gets wide. */
   const toggle = $(".nav__toggle");
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open);
-    });
-    $$(".nav__links a").forEach((a) => a.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
-    }));
+  if (toggle && nav && typeof HTMLDialogElement === "function") {
+    const menu = document.createElement("dialog");
+    menu.className = "drawer";
+    menu.id = "mobileMenu";
+    menu.setAttribute("aria-label", "Menu");
+    const cross = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>';
+    const items = $$(".nav__links a").map((l, n) => {
+      const on = l.classList.contains("is-active") ? ' class="is-active" aria-current="page"' : "";
+      return `<a href="${l.getAttribute("href")}" style="--i:${n}"${on}><span>${esc(l.textContent)}</span><i aria-hidden="true">→</i></a>`;
+    }).join("");
+    const chat = $(".wa-float")?.href || "contact.html";
+    menu.innerHTML = `<div class="drawer__head"><button type="button" class="drawer__close" aria-label="Close menu">${cross}</button></div>
+      <nav class="drawer__links" aria-label="Mobile">${items}</nav>
+      <div class="drawer__foot"><a href="contact.html" class="btn btn--solid btn--block">Enquire now <span class="arrow">→</span></a><a href="${chat}" class="btn btn--line btn--block" target="_blank" rel="noopener">Chat on WhatsApp</a></div>`;
+    document.body.appendChild(menu);
+    toggle.setAttribute("aria-controls", menu.id);
+    const closeMenu = () => {
+      if (!menu.open || menu.classList.contains("is-closing")) return;
+      menu.classList.add("is-closing");
+      setTimeout(() => menu.close(), reduceMotion ? 0 : 260);
+    };
+    toggle.addEventListener("click", () => { menu.showModal(); toggle.setAttribute("aria-expanded", "true"); });
+    menu.addEventListener("close", () => { menu.classList.remove("is-closing"); toggle.setAttribute("aria-expanded", "false"); });
+    menu.addEventListener("cancel", (e) => { e.preventDefault(); closeMenu(); });
+    menu.addEventListener("click", (e) => { if (e.target === menu || e.target.closest(".drawer__close, a")) closeMenu(); });
+    matchMedia("(min-width: 1025px)").addEventListener("change", (e) => { if (e.matches && menu.open) menu.close(); });
   }
-
 
   /* ---------- Agency-style motion (desktop pointer effects respect reduced motion) ---------- */
   // 1. Preloader: once per session, a short counter then the curtain lifts
@@ -747,6 +765,12 @@
   $$("[data-service]").forEach((a) => a.addEventListener("click", () => {
     const box = $$('form[data-form="project"] input[name="services"]').find((i) => i.value === a.dataset.service);
     if (box) box.checked = true;
+  }));
+
+  // "Enquire" links on a course card pre-select that course in the form
+  $$("[data-course]").forEach((a) => a.addEventListener("click", () => {
+    const radio = $$('form[data-form="course"] input[name="course"]').find((i) => i.value === a.dataset.course);
+    if (radio) radio.checked = true;
   }));
 
   function validate(form) {
