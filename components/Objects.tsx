@@ -7,7 +7,7 @@ import type { ReactNode } from "react";
 type Spot = { size: number; at: string };
 
 type ObjProps = {
-  kind: "blob is-soft" | "star" | "ring" | "orbit" | "spark" | "dots" | "wire" | "metal";
+  kind: "star" | "ring" | "orbit" | "spark" | "dots" | "wire" | "metal";
   desktop: Spot;
   /** Phones and tablets get a smaller copy, placed where there is no text */
   phone: Spot;
@@ -60,7 +60,6 @@ const bars = [
 
 export const HomeHeroObjects = () => (
   <Layer>
-    <Obj kind="blob is-soft" desktop={{ size: 460, at: "-12% -12% auto auto" }} phone={{ size: 280, at: "-70px -100px auto auto" }} depth={0.2} />
     <Obj kind="star" desktop={{ size: 74, at: "17% 7% auto auto" }} phone={{ size: 24, at: "122px 34px auto auto" }} depth={0.3} turn={0.15}><Spark /></Obj>
     <Obj kind="ring" desktop={{ size: 170, at: "11% 3.4% auto auto" }} phone={{ size: 52, at: "108px 20px auto auto" }} depth={0.3}><Circle /></Obj>
     <Obj kind="orbit" desktop={{ size: 170, at: "11% 3.4% auto auto" }} phone={{ size: 52, at: "108px 20px auto auto" }} depth={0.3} />
@@ -72,7 +71,6 @@ export const HomeHeroObjects = () => (
 /** `simple` leaves out the ring, its orbiting dot and the dots (used on Placements). */
 export const PageHeroObjects = ({ simple = false }: { simple?: boolean }) => (
   <Layer>
-    <Obj kind="blob is-soft" desktop={{ size: 420, at: "-18% -10% auto auto" }} phone={{ size: 260, at: "-70px -100px auto auto" }} depth={0.2} />
     <Obj kind="star" desktop={{ size: 50, at: "138px 8% auto auto" }} phone={{ size: 28, at: "121px 37px auto auto" }} depth={0.3} turn={0.15}><Burst /></Obj>
     {!simple && <Obj kind="ring" desktop={{ size: 110, at: "108px calc(8% - 30px) auto auto" }} phone={{ size: 66, at: "102px 18px auto auto" }} depth={0.3}><Circle /></Obj>}
     {!simple && <Obj kind="orbit" desktop={{ size: 110, at: "108px calc(8% - 30px) auto auto" }} phone={{ size: 66, at: "102px 18px auto auto" }} depth={0.3} />}
@@ -83,7 +81,6 @@ export const PageHeroObjects = ({ simple = false }: { simple?: boolean }) => (
 
 export const DarkSectionObjects = () => (
   <Layer>
-    <Obj kind="blob is-soft" desktop={{ size: 380, at: "auto auto -25% -8%" }} phone={{ size: 260, at: "auto auto -90px -100px" }} depth={0.2} />
     <Obj kind="star" desktop={{ size: 56, at: "10% 4% auto auto" }} phone={{ size: 22, at: "38px 116px auto auto" }} depth={0.3} turn={0.2}><Spark /></Obj>
     <Obj kind="wire" desktop={{ size: 190, at: "auto -2% -7% auto" }} phone={{ size: 56, at: "20px 28px auto auto" }} depth={0.2}><Wire /></Obj>
     <Obj kind="ring" desktop={{ size: 170, at: "-12% auto auto -4%" }} phone={{ size: 110, at: "-58px auto auto -46px" }} depth={0.2}><Circle /></Obj>
