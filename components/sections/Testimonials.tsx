@@ -90,8 +90,8 @@ export function Testimonials({ no }: { no: string }) {
         <div className="testi__foot">
           <div className="testi__summary"><span className="it">Our learners</span><b>Consistently rate us 4.9/5</b></div>
           <div className="testi__platforms">
-            <div><span className="testi__ic" style={{ color: "#4d7cff" }}>G</span><span><b>Google</b><small>4.9/5 (400+ reviews)</small></span></div>
-            <div><span className="testi__ic" style={{ color: "#4d7cff" }}>★</span><span><b>Alumni</b><small>4,000+ learners trained</small></span></div>
+            <div><span className="testi__ic">G</span><span><b>Google</b><small>4.9/5 (400+ reviews)</small></span></div>
+            <div><span className="testi__ic">★</span><span><b>Alumni</b><small>4,000+ learners trained</small></span></div>
           </div>
           <div className="testi__nav">
             <button type="button" className="testi__prev" aria-label="Previous review" onClick={() => move(-1)}>←</button>

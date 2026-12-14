@@ -1,31 +1,31 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 
 /* Decorative floating shapes. They are hidden from screen readers; the
    motion is in globals.css (float, spin) and PageMotion (mouse, scroll). */
 
+/** Where a shape sits: "top right bottom left", like the CSS inset property. */
+type Spot = { size: number; at: string };
+
 type ObjProps = {
   kind: "blob is-soft" | "star" | "ring" | "orbit" | "spark" | "dots" | "wire" | "metal";
-  size: number;
-  height?: number;
-  at: Pick<CSSProperties, "top" | "right" | "bottom" | "left">;
+  desktop: Spot;
+  /** Phones and tablets get a smaller copy, placed where there is no text */
+  phone: Spot;
   depth: number;
   turn?: number;
-  hideOnPhones?: boolean;
   children?: ReactNode;
 };
 
-function Obj({ kind, size, height = size, at, depth, turn, hideOnPhones, children }: ObjProps) {
-  return (
-    <span
-      className={`obj obj--${kind}${hideOnPhones ? " obj--hide-sm" : ""}`}
-      style={{ width: size, height, ...at }}
-      data-depth={depth}
-      data-rot={turn}
-    >
-      <i>{children}</i>
-    </span>
-  );
-}
+const Obj = ({ kind, desktop, phone, depth, turn, children }: ObjProps) => (
+  <span
+    className={`obj obj--${kind}`}
+    style={{ "--size-lg": `${desktop.size}px`, "--at-lg": desktop.at, "--size-sm": `${phone.size}px`, "--at-sm": phone.at }}
+    data-depth={depth}
+    data-rot={turn}
+  >
+    <i>{children}</i>
+  </span>
+);
 
 const Layer = ({ children }: { children: ReactNode }) => <div className="objs" aria-hidden="true">{children}</div>;
 
@@ -42,8 +42,8 @@ const Burst = () => (
 const Circle = () => <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" /></svg>;
 
 const faces = [0, 1, 2, 3, 4, 5];
-const Wire = ({ size }: { size: number }) => (
-  <span className="wire" style={{ "--s": `${size}px` }}>
+const Wire = () => (
+  <span className="wire">
     <span className="wire__cube">
       {faces.map((n) => <span className="wire__f" key={n} />)}
       <span className="wire__cube wire__cube--in">{faces.map((n) => <span className="wire__f" key={n} />)}</span>
@@ -60,48 +60,49 @@ const bars = [
 
 export const HomeHeroObjects = () => (
   <Layer>
-    <Obj kind="blob is-soft" size={460} at={{ top: "-12%", right: "-12%" }} depth={0.2} />
-    <Obj kind="star" size={74} at={{ top: "17%", right: "7%" }} depth={0.6} turn={0.15}><Spark /></Obj>
-    <Obj kind="ring" size={170} at={{ top: "9%", right: "19%" }} depth={0.3} hideOnPhones><Circle /></Obj>
-    <Obj kind="dots" size={180} height={126} at={{ top: "22%", left: "-1%" }} depth={0.25} />
-    <Obj kind="spark" size={30} at={{ top: "13%", left: "47%" }} depth={1.1}><Spark /></Obj>
+    <Obj kind="blob is-soft" desktop={{ size: 460, at: "-12% -12% auto auto" }} phone={{ size: 280, at: "-70px -100px auto auto" }} depth={0.2} />
+    <Obj kind="star" desktop={{ size: 74, at: "17% 7% auto auto" }} phone={{ size: 24, at: "122px 34px auto auto" }} depth={0.3} turn={0.15}><Spark /></Obj>
+    <Obj kind="ring" desktop={{ size: 170, at: "11% 3.4% auto auto" }} phone={{ size: 52, at: "108px 20px auto auto" }} depth={0.3}><Circle /></Obj>
+    <Obj kind="orbit" desktop={{ size: 170, at: "11% 3.4% auto auto" }} phone={{ size: 52, at: "108px 20px auto auto" }} depth={0.3} />
+    <Obj kind="dots" desktop={{ size: 216, at: "auto auto 24% 4%" }} phone={{ size: 130, at: "auto 8px 122px auto" }} depth={0.25} />
+    <Obj kind="spark" desktop={{ size: 28, at: "118px auto auto 47%" }} phone={{ size: 16, at: "120px 92px auto auto" }} depth={0.2}><Spark /></Obj>
   </Layer>
 );
 
-/** `simple` leaves out the ring, orbit and dots (used on Placements). */
+/** `simple` leaves out the ring, its orbiting dot and the dots (used on Placements). */
 export const PageHeroObjects = ({ simple = false }: { simple?: boolean }) => (
   <Layer>
-    <Obj kind="blob is-soft" size={420} at={{ top: "-18%", right: "-10%" }} depth={0.2} />
-    <Obj kind="star" size={64} at={{ top: "22%", right: "8%" }} depth={0.6} turn={0.15}><Burst /></Obj>
-    {!simple && <Obj kind="ring" size={200} at={{ top: "12%", right: "20%" }} depth={0.3} hideOnPhones><Circle /></Obj>}
-    {!simple && <Obj kind="orbit" size={130} at={{ top: "48%", right: "5%" }} depth={0.5} hideOnPhones />}
-    <Obj kind="spark" size={26} at={{ top: "20%", left: "54%" }} depth={1}><Spark /></Obj>
-    {!simple && <Obj kind="dots" size={160} height={110} at={{ bottom: "6%", left: "-1%" }} depth={0.25} />}
+    <Obj kind="blob is-soft" desktop={{ size: 420, at: "-18% -10% auto auto" }} phone={{ size: 260, at: "-70px -100px auto auto" }} depth={0.2} />
+    <Obj kind="star" desktop={{ size: 50, at: "138px 8% auto auto" }} phone={{ size: 28, at: "121px 37px auto auto" }} depth={0.3} turn={0.15}><Burst /></Obj>
+    {!simple && <Obj kind="ring" desktop={{ size: 110, at: "108px calc(8% - 30px) auto auto" }} phone={{ size: 66, at: "102px 18px auto auto" }} depth={0.3}><Circle /></Obj>}
+    {!simple && <Obj kind="orbit" desktop={{ size: 110, at: "108px calc(8% - 30px) auto auto" }} phone={{ size: 66, at: "102px 18px auto auto" }} depth={0.3} />}
+    <Obj kind="spark" desktop={{ size: 24, at: "116px auto auto 54%" }} phone={{ size: 14, at: "104px 104px auto auto" }} depth={0.2}><Spark /></Obj>
+    {!simple && <Obj kind="dots" desktop={{ size: 160, at: "auto auto 6% -90px" }} phone={{ size: 110, at: "auto -62px 12px auto" }} depth={0.25} />}
   </Layer>
 );
 
 export const DarkSectionObjects = () => (
   <Layer>
-    <Obj kind="blob is-soft" size={380} at={{ bottom: "-25%", left: "-8%" }} depth={0.2} />
-    <Obj kind="star" size={56} at={{ top: "10%", right: "4%" }} depth={0.5} turn={0.2}><Spark /></Obj>
-    <Obj kind="wire" size={190} at={{ bottom: "-7%", right: "-2%" }} depth={0.45} hideOnPhones><Wire size={190} /></Obj>
-    <Obj kind="ring" size={170} at={{ top: "-12%", left: "-4%" }} depth={0.3} hideOnPhones><Circle /></Obj>
+    <Obj kind="blob is-soft" desktop={{ size: 380, at: "auto auto -25% -8%" }} phone={{ size: 260, at: "auto auto -90px -100px" }} depth={0.2} />
+    <Obj kind="star" desktop={{ size: 56, at: "10% 4% auto auto" }} phone={{ size: 22, at: "38px 116px auto auto" }} depth={0.3} turn={0.2}><Spark /></Obj>
+    <Obj kind="wire" desktop={{ size: 190, at: "auto -2% -7% auto" }} phone={{ size: 56, at: "20px 28px auto auto" }} depth={0.2}><Wire /></Obj>
+    <Obj kind="ring" desktop={{ size: 170, at: "-12% auto auto -4%" }} phone={{ size: 110, at: "-58px auto auto -46px" }} depth={0.2}><Circle /></Obj>
   </Layer>
 );
 
 export const CtaObjects = () => (
   <Layer>
-    <Obj kind="ring" size={240} at={{ bottom: "-20%", right: "24%" }} depth={0.3}><Circle /></Obj>
-    <Obj kind="wire" size={170} at={{ top: "34%", right: "4%" }} depth={0.6} hideOnPhones><Wire size={170} /></Obj>
-    <Obj kind="dots" size={190} height={130} at={{ top: "10%", left: "44%" }} depth={0.25} />
+    <Obj kind="ring" desktop={{ size: 240, at: "auto 24% -20% auto" }} phone={{ size: 130, at: "auto -44px -50px auto" }} depth={0.2}><Circle /></Obj>
+    <Obj kind="wire" desktop={{ size: 170, at: "34% 4% auto auto" }} phone={{ size: 72, at: "38px 34px auto auto" }} depth={0.2}><Wire /></Obj>
+    <Obj kind="dots" desktop={{ size: 190, at: "10% auto auto 44%" }} phone={{ size: 120, at: "30px auto auto 18px" }} depth={0.2} />
   </Layer>
 );
 
 /** The chrome 3D block beside the academy text on the home page. */
 export const MetalObject = () => (
   <Layer>
-    <Obj kind="metal" size={243} at={{ left: "2.5%", top: "24%" }} depth={0.3} hideOnPhones>
-      <span className="metal" style={{ "--u": "27px" }}>
+    <Obj kind="metal" desktop={{ size: 225, at: "28% auto auto 2.5%" }} phone={{ size: 112, at: "26px 20px auto auto" }} depth={0.2}>
+      <span className="metal">
         <span className="metal__g">
           {bars.map((b, n) => (
             <span key={n} className="bar" style={{ "--w": b.w, "--h": b.h, "--d": b.d, "--x": b.x, "--y": b.y, "--z": b.z }}>

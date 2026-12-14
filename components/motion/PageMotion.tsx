@@ -29,20 +29,29 @@ export function PageMotion() {
   return null;
 }
 
-/* Adds .is-visible once, when an element scrolls into view */
+/* Adds .is-visible once, when an element scrolls into view. Photos open as
+   soon as their edge appears, so there is never an empty gap on a phone. */
 function startReveals() {
-  const observer = new IntersectionObserver(
-    (entries) => entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      observer.unobserve(entry.target);
-    }),
-    { threshold: 0.2, rootMargin: "0px 0px -8% 0px" },
-  );
-  document.querySelectorAll(".reveal, .img-reveal, .split-words").forEach((el) => {
-    if (!el.classList.contains("is-visible")) observer.observe(el);
-  });
-  return () => observer.disconnect();
+  const watch = (selector: string, options: IntersectionObserverInit) => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }),
+      options,
+    );
+    document.querySelectorAll(selector).forEach((el) => {
+      if (!el.classList.contains("is-visible")) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  };
+  const stopText = watch(".reveal, .split-words", { threshold: 0.2, rootMargin: "0px 0px -8% 0px" });
+  const stopPhotos = watch(".img-reveal", { threshold: 0 });
+  return () => {
+    stopText();
+    stopPhotos();
+  };
 }
 
 /* Floating objects: each .objs layer fades in with its section. data-depth

@@ -32,27 +32,31 @@ export default function HomePage() {
             <span className="pill-img" aria-hidden="true"><Image src={photo("1758270705317-3ef6142d306f", "600x400")} alt="" width={600} height={400} sizes="200px" preload /></span>
             {" "}digital marketer <em className="it">with AI.</em>
           </SplitText>
-          <div className="hero__row">
-            <p className="lead">UI/UX, SEO, paid ads, AI tools, design and video in one 7-month course. Or master Meta and Google Ads in just 2 months.</p>
-            <div className="actions">
-              <ButtonLink href="/course#enquire" size="lg" arrow>Get course details</ButtonLink>
-              <ButtonLink href="/placements" look="line" size="lg">See placements</ButtonLink>
+          <div className="hero__grid">
+            <div className="hero__intro">
+              <p className="lead">UI/UX, SEO, paid ads, AI tools, design and video in one 7-month course. Or master Meta and Google Ads in just 2 months.</p>
+              <div className="actions">
+                <ButtonLink href="/course#enquire" size="lg" arrow>Get course details</ButtonLink>
+                <ButtonLink href="/placements" look="line" size="lg">See placements</ButtonLink>
+              </div>
             </div>
-            <a href="#academy" className="spin-badge" aria-label="Scroll to learn more">
-              <svg viewBox="0 0 132 132" aria-hidden="true">
-                <defs><path id="circ" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0" /></defs>
-                <text><textPath href="#circ">Learn · Practise · Get hired · </textPath></text>
-              </svg>
-              <b>↓</b>
-            </a>
+            <div className="hero__photo">
+              <GrowFigure className="img-reveal">
+                <Image src={photo("1627556704290-2b1f5853ff78", "1280x808")} alt="Graduates in black gowns throwing their caps in the air" width={1280} height={808} sizes="(max-width: 860px) 100vw, (max-width: 1900px) 58vw, 1050px" preload fetchPriority="high" />
+              </GrowFigure>
+              <a href="#academy" className="spin-badge" aria-label="Scroll to learn more">
+                <svg viewBox="0 0 132 132" aria-hidden="true">
+                  <defs><path id="circ" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0" /></defs>
+                  <text><textPath href="#circ">Learn · Practise · Get hired · </textPath></text>
+                </svg>
+                <b>↓</b>
+              </a>
+            </div>
           </div>
         </div>
-        <GrowFigure className="container hero__media mono">
-          <Image src={photo("1758691737138-7b9b1884b1db", "1800x840")} alt="Our team celebrating a successful campaign" width={1800} height={840} sizes="(max-width: 1100px) 100vw, (max-width: 1900px) 1100px, 1800px" preload />
-        </GrowFigure>
       </section>
 
-      <section className="section section--tight">
+      <section className="section section--tight" style={{ paddingTop: "1.5rem" }}>
         <div className="container">
           <Stats items={[
             { label: "Training since", value: 2015, from: 2000, plain: true },
@@ -82,13 +86,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--off">
+      <section className="section">
         <div className="container">
           <SectionHead no="02" label="The courses" title={<>Two courses. <em className="it">Pick your depth.</em></>} link={{ href: "/course", label: "Compare courses" }} />
           <div className="rows">
             <RowLink no="7 mo" title={courseNames.fullstack} text="7 modules, 28 sessions, 150+ practicals and 100+ tools. Offline / Hybrid." href="/course#curriculum" go="Syllabus" image={photo("1758270705067-0d7edee57af0", "640x340")} />
             <RowLink no="2 mo" title={courseNames.performance} text="Meta Ads and Google Ads: 8 weeks, 80 guided hours and a campaign project." href="/course#performance" go="Syllabus" image={photo("1601097874965-f940d4f012b5", "640x340")} />
-            <RowLink no="95%" title="Placement rate" text="Resume, mock interviews and referrals until you are hired." href="/placements" go="Placements" image={photo("1627556704290-2b1f5853ff78", "600x400")} />
+            <RowLink no="95%" title="Placement rate" text="Resume, mock interviews and referrals until you are hired." href="/placements" go="Placements" image={photo("1758691737138-7b9b1884b1db", "640x520")} />
           </div>
         </div>
       </section>

@@ -25,7 +25,7 @@ export function Header() {
     <>
       <header className={`nav${scrolled ? " is-scrolled" : ""}`} id="top">
         <div className="container nav__inner">
-          <Logo preload />
+          <Logo className="nav__logo" preload />
           <nav className="nav__links" aria-label="Main">
             {navLinks.map(({ href, label }) => (
               <Link key={href} href={href} {...current(pathname === href)}>{label}</Link>

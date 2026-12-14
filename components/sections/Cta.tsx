@@ -6,7 +6,7 @@ import { SplitText } from "@/components/motion/SplitText";
 type Action = { href: string; label: string };
 type Props = { title?: ReactNode; text?: string; primary?: Action; secondary?: Action };
 
-/** The blue call to action at the end of a page. */
+/** The black call to action at the end of a page. */
 export const Cta = ({
   title = <>Ready to build <em className="it">your career?</em></>,
   text = "Seats are limited in every batch. Talk to a counsellor today.",
