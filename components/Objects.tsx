@@ -64,7 +64,7 @@ export const HomeHeroObjects = () => (
     <Obj kind="star" desktop={{ size: 74, at: "17% 7% auto auto" }} phone={{ size: 24, at: "122px 34px auto auto" }} depth={0.3} turn={0.15}><Spark /></Obj>
     <Obj kind="ring" desktop={{ size: 170, at: "11% 3.4% auto auto" }} phone={{ size: 52, at: "108px 20px auto auto" }} depth={0.3}><Circle /></Obj>
     <Obj kind="orbit" desktop={{ size: 170, at: "11% 3.4% auto auto" }} phone={{ size: 52, at: "108px 20px auto auto" }} depth={0.3} />
-    <Obj kind="dots" desktop={{ size: 216, at: "auto auto 24% 4%" }} phone={{ size: 130, at: "auto 8px 122px auto" }} depth={0.25} />
+    <Obj kind="dots" desktop={{ size: 216, at: "auto auto 13% 4%" }} phone={{ size: 130, at: "auto 8px 6px auto" }} depth={0.25} />
     <Obj kind="spark" desktop={{ size: 28, at: "118px auto auto 47%" }} phone={{ size: 16, at: "120px 92px auto auto" }} depth={0.2}><Spark /></Obj>
   </Layer>
 );
