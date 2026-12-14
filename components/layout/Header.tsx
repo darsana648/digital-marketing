@@ -11,19 +11,23 @@ import { navLinks, whatsappUrl } from "@/lib/site";
 
 export function Header() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+  const [look, setLook] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    const update = () => setLook(headerLook());
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname]);
 
   return (
     <>
-      <header className={`nav${scrolled ? " is-scrolled" : ""}`} id="top">
+      <header className={`nav${look}`} id="top">
         <div className="container nav__inner">
           <Logo className="nav__logo" preload />
           <nav className="nav__links" aria-label="Main">
@@ -40,6 +44,16 @@ export function Header() {
       <MobileMenu pathname={pathname} open={menuOpen} onClosed={() => setMenuOpen(false)} />
     </>
   );
+}
+
+/** The header takes the colour of the section behind it, so it always blends into the page. */
+function headerLook() {
+  if (window.scrollY <= 40) return "";
+  const middle = 40, fadeEnd = 125; // px from the top of the window
+  const white = [...document.querySelectorAll("main .section--off")].map((section) => section.getBoundingClientRect());
+  const onWhite = white.some(({ top, bottom }) => top <= middle && bottom > middle);
+  const atEdge = white.some(({ top, bottom }) => [top, bottom].some((y) => y > middle && y < fadeEnd));
+  return ` is-scrolled${onWhite ? " is-white" : ""}${atEdge ? " is-edge" : ""}`;
 }
 
 const current = (on: boolean) => (on ? { className: "is-active", "aria-current": "page" as const } : {});

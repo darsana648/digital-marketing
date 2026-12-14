@@ -55,56 +55,58 @@ export default async function ArticlePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="container post-layout">
-        <article className="post-main">
-          <ViewTransition name={`post-${slug}`} share="morph" default="none">
-            <PostCover post={post} className="post-cover" sizes="(max-width: 1024px) 94vw, 820px" preload />
-          </ViewTransition>
-          <h1 className="post-title">{post.title}</h1>
-          <div className="post-meta">
-            <span><Icon name="calendar-days" />{formatDate(post.date)}</span>
-            <span><Icon name="clock" />{post.read}</span>
-            <span><Icon name="tag" /><Link href="/blog">{post.category}</Link></span>
-            <span><Icon name="user" />{post.author}</span>
-          </div>
-          <div className="prose post-body" dangerouslySetInnerHTML={{ __html: html /* our own text, from lib/posts.ts */ }} />
-
-          <div className="post-foot">
-            <div className="post-foot__tags">
-              <span className="post-foot__label">Tags:</span>
-              <div className="post-tags">{(post.tags ?? [post.category]).map((tag) => <span key={tag}>{tag}</span>)}</div>
+      <section className="section--off">
+        <div className="container post-layout">
+          <article className="post-main">
+            <ViewTransition name={`post-${slug}`} share="morph" default="none">
+              <PostCover post={post} className="post-cover" sizes="(max-width: 1024px) 94vw, 820px" preload />
+            </ViewTransition>
+            <h1 className="post-title">{post.title}</h1>
+            <div className="post-meta">
+              <span><Icon name="calendar-days" />{formatDate(post.date)}</span>
+              <span><Icon name="clock" />{post.read}</span>
+              <span><Icon name="tag" /><Link href="/blog">{post.category}</Link></span>
+              <span><Icon name="user" />{post.author}</span>
             </div>
-            <ShareLinks title={post.title} url={`${siteUrl}/blog/${slug}`} />
-          </div>
+            <div className="prose post-body" dangerouslySetInnerHTML={{ __html: html /* our own text, from lib/posts.ts */ }} />
 
-          <div className="post-nav">
-            {older ? <NeighbourLink post={older} side="prev" /> : <span />}
-            {newer ? <NeighbourLink post={newer} side="next" /> : <span />}
-          </div>
-        </article>
+            <div className="post-foot">
+              <div className="post-foot__tags">
+                <span className="post-foot__label">Tags:</span>
+                <div className="post-tags">{(post.tags ?? [post.category]).map((tag) => <span key={tag}>{tag}</span>)}</div>
+              </div>
+              <ShareLinks title={post.title} url={`${siteUrl}/blog/${slug}`} />
+            </div>
 
-        <aside className="post-side">
-          {headings.length > 1 && <TableOfContents headings={headings} />}
-          <div className="side-card">
-            <div className="side-card__head"><h3>Recent articles</h3><Link href="/blog">All</Link></div>
-            <ul className="side-recent">
-              {recent.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/blog/${p.slug}`}>
-                    <span className="side-recent__thumb">{p.image ? <Image src={p.image} alt="" width={1200} height={675} sizes="110px" /> : <Icon name={p.icon} />}</span>
-                    <span className="side-recent__text"><b>{p.title}</b><small>{formatDate(p.date)} · {p.read}</small></span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="side-card side-card--dark">
-            <h3>Want to learn this hands-on?</h3>
-            <p>Join Fullstack Digital Marketing with Agentic AI (7 months) or Performance Marketing Mastery (2 months).</p>
-            <Link href="/course#enquire" className="side-card__btn">Course enquiry <Arrow /></Link>
-            <Link href="/course" className="side-card__btn side-card__btn--ghost">See the syllabus</Link>
-          </div>
-        </aside>
+            <div className="post-nav">
+              {older ? <NeighbourLink post={older} side="prev" /> : <span />}
+              {newer ? <NeighbourLink post={newer} side="next" /> : <span />}
+            </div>
+          </article>
+
+          <aside className="post-side">
+            {headings.length > 1 && <TableOfContents headings={headings} />}
+            <div className="side-card">
+              <div className="side-card__head"><h3>Recent articles</h3><Link href="/blog">All</Link></div>
+              <ul className="side-recent">
+                {recent.map((p) => (
+                  <li key={p.slug}>
+                    <Link href={`/blog/${p.slug}`}>
+                      <span className="side-recent__thumb">{p.image ? <Image src={p.image} alt="" width={1200} height={675} sizes="110px" /> : <Icon name={p.icon} />}</span>
+                      <span className="side-recent__text"><b>{p.title}</b><small>{formatDate(p.date)} · {p.read}</small></span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="side-card side-card--dark">
+              <h3>Want to learn this hands-on?</h3>
+              <p>Join Fullstack Digital Marketing with Agentic AI (7 months) or Performance Marketing Mastery (2 months).</p>
+              <Link href="/course#enquire" className="side-card__btn">Course enquiry <Arrow /></Link>
+              <Link href="/course" className="side-card__btn side-card__btn--ghost">See the syllabus</Link>
+            </div>
+          </aside>
+        </div>
       </section>
 
       <section className="post-related">

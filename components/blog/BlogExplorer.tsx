@@ -87,7 +87,7 @@ export function BlogExplorer({ posts }: { posts: PostSummary[] }) {
         </div>
       </section>
 
-      <section className="section" id="posts" style={{ paddingTop: "2rem" }}>
+      <section className="section section--off section--tight" id="posts">
         <div className="container">
           <div className="filter-bar" role="toolbar" aria-label="Filter articles">
             {[ALL, ...categories].map((name) => (

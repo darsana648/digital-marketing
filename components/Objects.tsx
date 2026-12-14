@@ -79,7 +79,7 @@ export const PageHeroObjects = ({ simple = false }: { simple?: boolean }) => (
   </Layer>
 );
 
-export const DarkSectionObjects = () => (
+export const SectionObjects = () => (
   <Layer>
     <Obj kind="star" desktop={{ size: 56, at: "10% 4% auto auto" }} phone={{ size: 22, at: "38px 116px auto auto" }} depth={0.3} turn={0.2}><Spark /></Obj>
     <Obj kind="wire" desktop={{ size: 190, at: "auto -2% -7% auto" }} phone={{ size: 56, at: "20px 28px auto auto" }} depth={0.2}><Wire /></Obj>

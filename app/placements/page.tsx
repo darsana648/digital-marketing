@@ -24,7 +24,7 @@ export default function PlacementsPage() {
         simpleShapes
       />
 
-      <section className="section section--tight" style={{ paddingTop: 0 }}>
+      <section className="section section--off section--tight">
         <div className="container">
           <Stats items={[
             { label: "Placement rate", value: 95, suffix: "%" },

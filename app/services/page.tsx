@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button";
-import { DarkSectionObjects } from "@/components/Objects";
+import { SectionObjects } from "@/components/Objects";
 import { ServiceEnquiryLink } from "@/components/forms/ChoiceLinks";
 import { WorkForm } from "@/components/forms/WorkForm";
 import { SplitText } from "@/components/motion/SplitText";
@@ -40,7 +40,7 @@ export default function ServicesPage() {
         image={{ src: photo("1542744173-8e7e53415bb0", "1280x1040"), alt: "Marketing team planning a campaign", width: 1280, height: 1040 }}
       />
 
-      <section className="section">
+      <section className="section section--off">
         <div className="container">
           <SectionHead no="01" label="What we do" title={<>Everything you need <em className="it">to grow online.</em></>} />
           <div className="rows">
@@ -53,7 +53,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section section--off" id="process">
+      <section className="section" id="process">
         <div className="container">
           <SectionHead no="02" label="Process" title={<>From enquiry to results <em className="it">in four steps.</em></>} />
           <Points items={[
@@ -65,8 +65,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section section--dark">
-        <DarkSectionObjects />
+      <section className="section section--off section--obj">
+        <SectionObjects />
         <div className="container">
           <SectionHead no="03" label="Results" title={<>Numbers our clients <em className="it">care about.</em></>} />
           <Stats items={[
@@ -79,7 +79,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section section--off" id="enquire">
+      <section className="section" id="enquire">
         <div className="container enquire">
           <div className="enquire__intro">
             <Label no="04">Work enquiry</Label>

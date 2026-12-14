@@ -67,7 +67,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section--obj" id="academy">
+      <section className="section section--off section--obj" id="academy">
         <MetalObject />
         <div className="container split">
           <Label no="01">The academy</Label>
@@ -97,7 +97,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--off">
         <div className="container">
           <SectionHead no="03" label="Placements" title={<>Beginners in. <em className="it">Offer letters out.</em></>} link={{ href: "/placements", label: "All placements" }} />
         </div>

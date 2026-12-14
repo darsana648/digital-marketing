@@ -23,7 +23,7 @@ export default function AboutPage() {
         image={{ src: photo("1758691737138-7b9b1884b1db", "1800x840"), alt: "SMEC team celebrating together in the office", width: 1800, height: 840 }}
       />
 
-      <section className="section section--tight">
+      <section className="section section--off section--tight">
         <div className="container">
           <Stats items={[
             { label: "Training since", value: 2015, from: 2000, plain: true },

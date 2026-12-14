@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button";
-import { DarkSectionObjects } from "@/components/Objects";
+import { SectionObjects } from "@/components/Objects";
 import { CourseEnquiryLink } from "@/components/forms/ChoiceLinks";
 import { CourseForm } from "@/components/forms/CourseForm";
 import { SplitText } from "@/components/motion/SplitText";
@@ -32,7 +32,7 @@ export default function CoursePage() {
         image={{ src: photo("1758270704262-ecc82b23dc37", "1280x1040"), alt: "Trainer teaching students in a classroom", width: 1280, height: 1040 }}
       />
 
-      <section className="section section--tight" id="courses">
+      <section className="section section--off section--tight" id="courses">
         <div className="container">
           <SectionHead no="01" label="Our courses" title={<>Two courses. <em className="it">Pick your depth.</em></>} />
           <div className="courses">
@@ -52,7 +52,7 @@ export default function CoursePage() {
         </div>
       </section>
 
-      <section className="section section--off" id="curriculum">
+      <section className="section" id="curriculum">
         <div className="container">
           <SectionHead no="02" label="Fullstack course" title={<>Fullstack Digital Marketing <em className="it">with Agentic AI.</em></>} lead="Seven modules, each building on the one before it." />
           <Stats
@@ -69,22 +69,22 @@ export default function CoursePage() {
 
       <WordMarquee label="Tools you will use" words={tools} />
 
-      <section className="section">
+      <section className="section section--off">
         <div className="container">
           <SectionHead no="03" label="What makes it different" title={<>AI-native, <em className="it">not AI-bolted-on.</em></>} />
           <Points columns={3} items={differences} />
         </div>
       </section>
 
-      <section className="section section--off">
+      <section className="section">
         <div className="container">
           <SectionHead no="04" label="Who should join" title={<>Made for people <em className="it">ready to start.</em></>} />
           <Points items={whoShouldJoin} />
         </div>
       </section>
 
-      <section className="section section--dark" id="performance">
-        <DarkSectionObjects />
+      <section className="section section--off section--obj" id="performance">
+        <SectionObjects />
         <div className="container">
           <SectionHead no="05" label="Performance course" title={<>Performance Marketing <em className="it">Mastery.</em></>} lead="Advertising measured by leads, sales and revenue. Theory and practical work on Meta Ads and Google Ads." />
           <Stats items={[{ label: "Months", text: "2" }, { label: "Weeks", text: "8" }, { label: "Guided hours", text: "80" }, { label: "Modules", text: "2" }]} />
